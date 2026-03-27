@@ -7,13 +7,13 @@
 \author{
 \IEEEauthorblockN{Alisha Raj}
 \IEEEauthorblockA{
-Department of Computer science and Engineering \\
+Department of Computer Science and Engineering \\
 Manipal University Jaipur \\
 }
 \and
 \IEEEauthorblockN{Tarun Jain}
 \IEEEauthorblockA{
-Department of Computer science and Engineering \\
+Department of Computer Science and Engineering \\
 Manipal University Jaipur \\
 }
 }
@@ -28,7 +28,7 @@ Fake news detection has become an increasingly important problem in the digital 
 
 Two feature extraction techniques, Bag of Words (BoW) and Term Frequency-Inverse Document Frequency (TF-IDF), are employed to convert unstructured textual data into structured numerical representations suitable for model training. A comprehensive set of classification algorithms, including Logistic Regression, Support Vector Machine (SVM), K-Nearest Neighbors (KNN), Random Forest, Decision Tree, Naive Bayes, and XGBoost, are implemented and evaluated to determine their effectiveness in handling Hindi text data.
 
-Experimental results indicate that ensemble and boosting methods outperform traditional classifiers, with XGBoost combined with TF-IDF achieving the highest accuracy of 67.8
+Experimental results indicate that ensemble and boosting methods outperform traditional classifiers, with XGBoost combined with TF-IDF achieving the highest accuracy of 67.8\%.
 
 The findings highlight the significance of feature engineering and model selection in improving classification performance. Despite moderate accuracy levels, the study demonstrates that machine learning techniques provide a strong baseline for Hindi fake news detection.
 
@@ -65,9 +65,9 @@ The primary objective of this study is to develop and evaluate machine learning 
 
 \section{Dataset Description}
 
-The dataset used in this study is derived from the \textbf{TALLIP Fake News Dataset}, which is a multilingual benchmark dataset developed for fake news detection in low-resource languages. This dataset was introduced as part of a research work focused on transformer-based approaches for multilingual fake news classification . It includes multiple languages such as English, Hindi, Swahili, Vietnamese, and Indonesian, making it suitable for cross-lingual and regional language research.
+The dataset used in this study is derived from the \textbf{TALLIP Fake News Dataset}, which is a multilingual benchmark dataset developed for fake news detection in low-resource languages. This dataset was introduced as part of a research work focused on transformer-based approaches for multilingual fake news classification. It includes multiple languages such as English, Hindi, Swahili, Vietnamese, and Indonesian, making it suitable for cross-lingual and regional language research.
 
-For this study, only the Hindi subset of the dataset is utilized. The dataset consists of news articles labeled as either fake or real, along with additional attributes such as topic and domain. The news data spans multiple domains including technology, business, education, politics, celebrity news, and entertainment, ensuring diversity in content and writing styles . This diversity helps in evaluating the robustness of machine learning models across different types of news.
+For this study, only the Hindi subset of the dataset is utilized. The dataset consists of news articles labeled as either fake or real, along with additional attributes such as topic and domain. The news data spans multiple domains including technology, business, education, politics, celebrity news, and entertainment, ensuring diversity in content and writing styles. This diversity helps in evaluating the robustness of machine learning models across different types of news.
 
 The dataset is pre-divided into training and testing sets, with each sample containing Hindi news text and corresponding fake or real labels, making it suitable for supervised learning. However, the Hindi portion is relatively small compared to English datasets, which limits model performance. Despite this, it provides a structured resource for low-resource language research while highlighting the need for larger Hindi datasets.
 
@@ -137,6 +137,13 @@ XGBoost is an advanced ensemble learning technique based on gradient boosting. I
 \item XGBoost: 58.47\%
 \end{itemize}
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.45\textwidth]{XGBoost_TF-IDF_cm.png}
+\includegraphics[width=0.45\textwidth]{Random_Forest_TF-IDF_cm.png}
+\caption{Confusion Matrices of Different Models}
+\end{figure}
+
 \subsection{TF-IDF Results}
 
 \begin{itemize}
@@ -161,8 +168,6 @@ When TF-IDF was applied, the performance improved for most models. XGBoost showe
 Logistic Regression showed a slight decrease from 56.78\% (BoW) to 55.93\% (TF-IDF), while SVM also dropped from 54.24\% to 50.85\%. Naive Bayes remained almost the same at 51.69\% for both feature extraction techniques.
 
 Comparing all models, XGBoost with TF-IDF clearly outperformed others with the highest accuracy of 67.80\%, followed by Random Forest at 63.56\%. Decision Tree performed well with BoW but did not maintain the same level with TF-IDF.
-
-Additionally, the BERT model achieved an accuracy of 63.56\%, which is lower than XGBoost but comparable to Random Forest. This indicates that despite being a deep learning model, BERT did not significantly outperform traditional models in this case, likely due to limited dataset size.
 
 Overall, TF-IDF proved to be a more effective feature extraction method than Bag of Words, particularly for ensemble models like XGBoost and Random Forest. The results highlight that model performance varies significantly depending on both the feature representation and the classifier used.
 
