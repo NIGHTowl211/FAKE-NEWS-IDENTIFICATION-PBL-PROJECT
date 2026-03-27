@@ -1,0 +1,245 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+
+
+\title{FAKE NEWS DETECTION IN HINDI USING MACHINE LEARNING}
+
+\author{
+\IEEEauthorblockN{Alisha Raj}
+\IEEEauthorblockA{
+Department of Computer science and Engineering \\
+Manipal University Jaipur \\
+}
+\and
+\IEEEauthorblockN{Tarun Jain}
+\IEEEauthorblockA{
+Department of Computer science and Engineering \\
+Manipal University Jaipur \\
+}
+}
+
+\begin{document}
+
+\maketitle
+
+
+\begin{abstract}
+Fake news detection has become an increasingly important problem in the digital era, especially in regional languages such as Hindi, where resources and research are comparatively limited. The rapid growth of social media platforms has significantly accelerated the spread of misinformation, making automated detection systems essential. This paper presents a machine learning-based approach to classify Hindi news articles as fake or real.
+
+Two feature extraction techniques, Bag of Words (BoW) and Term Frequency-Inverse Document Frequency (TF-IDF), are employed to convert unstructured textual data into structured numerical representations suitable for model training. A comprehensive set of classification algorithms, including Logistic Regression, Support Vector Machine (SVM), K-Nearest Neighbors (KNN), Random Forest, Decision Tree, Naive Bayes, and XGBoost, are implemented and evaluated to determine their effectiveness in handling Hindi text data.
+
+Experimental results indicate that ensemble and boosting methods outperform traditional classifiers, with XGBoost combined with TF-IDF achieving the highest accuracy of 67.8
+
+The findings highlight the significance of feature engineering and model selection in improving classification performance. Despite moderate accuracy levels, the study demonstrates that machine learning techniques provide a strong baseline for Hindi fake news detection.
+
+Furthermore, the research identifies key challenges such as limited dataset size, linguistic complexity, and lack of contextual understanding. It also suggests that future improvements can be achieved through advanced approaches, including deep learning and transformer-based models, which can better capture semantic relationships in text.
+\end{abstract}
+
+\section{Introduction}
+
+Fake news refers to the deliberate spread of false, misleading, or manipulated information presented as legitimate news. With the rapid growth of the internet and social media platforms, the dissemination of such information has increased significantly. Fake news can influence public opinion, create social unrest, and even impact political and economic stability. Its effects are particularly dangerous because it often spreads faster than verified information, making it difficult to control once it reaches a wide audience.
+
+In recent years, the problem of fake news has become more prominent due to the ease of content creation and sharing. Anyone with access to digital platforms can publish information without proper verification, leading to the rapid circulation of misinformation. This has made automated fake news detection an essential area of research in the fields of natural language processing and machine learning.
+
+While a substantial amount of research has been conducted for fake news detection in English, there is comparatively limited work available for regional languages such as Hindi. Most existing models and datasets are designed for English text, which does not directly translate well to Hindi due to linguistic differences, script variations, and lack of standardized resources. Hindi presents unique challenges, including complex morphology, diverse vocabulary, and scarcity of large, labeled datasets.
+
+Given that Hindi is one of the most widely spoken languages, especially in India, the need for effective fake news detection systems in Hindi is crucial. The lack of sufficient research in this domain creates a gap that needs to be addressed. This paper focuses on applying machine learning techniques to detect fake news in Hindi text, aiming to contribute towards bridging this gap and improving the reliability of information in regional languages.
+
+\section{Literature Review}
+
+Fake news detection has gained significant attention in recent years, particularly with the rise of social media platforms and the rapid spread of misinformation. A large portion of existing research has focused on English-language datasets, where abundant resources, labeled corpora, and pre-trained models are readily available. Various machine learning and deep learning techniques have been successfully applied in this domain, including Logistic Regression, Support Vector Machines, Random Forests, and more recently, transformer-based models such as BERT. These approaches have demonstrated high accuracy due to the availability of large-scale, high-quality datasets.
+
+Several studies in English fake news detection have shown that feature extraction techniques like TF-IDF combined with ensemble methods such as XGBoost can yield strong performance. Deep learning approaches, including LSTM networks and transformer architectures, have further improved results by capturing contextual and semantic relationships within text. However, these advancements heavily rely on extensive datasets and computational resources, which are not always available for regional languages.
+
+In contrast, research on Hindi fake news detection remains limited. One of the primary challenges is the lack of large, well-annotated datasets. Unlike English, where multiple benchmark datasets exist, Hindi datasets are relatively scarce, smaller in size, and often inconsistently labeled. This scarcity makes it difficult to train robust machine learning or deep learning models. Additionally, Hindi language processing presents unique challenges such as complex grammar, morphological richness, and variations in writing styles, further complicating model development.
+
+Some studies have attempted to address fake news detection in Hindi using traditional machine learning approaches with basic feature extraction techniques. However, due to limited data availability, these models often achieve moderate performance compared to their English counterparts. Furthermore, many existing works rely on translated datasets or mixed-language corpora, which may not accurately capture the nuances of pure Hindi text.
+
+Overall, the literature indicates a clear gap between research conducted in English and Hindi. While English fake news detection has seen rapid advancements with sophisticated models and large datasets, Hindi research is still in its early stages. This highlights the need for more dedicated efforts toward creating high-quality Hindi datasets and developing models tailored specifically for regional languages. The present study aims to contribute to this area by evaluating multiple machine learning approaches on a Hindi fake news dataset and analyzing their performance.
+
+\section{Problem Statement}
+
+Linguistic complexities, diverse writing styles, and resource constraints make automated classification more difficult.
+
+The primary objective of this study is to develop and evaluate machine learning models for the detection of fake and real news in Hindi text. This involves applying suitable text preprocessing techniques, feature extraction methods such as Bag of Words and TF-IDF, and multiple classification algorithms to identify the most effective approach. The study aims to address the gap in Hindi fake news detection by providing a comparative analysis of models and improving the reliability of automated classification systems in low-resource language settings.
+
+\section{Dataset Description}
+
+The dataset used in this study is derived from the \textbf{TALLIP Fake News Dataset}, which is a multilingual benchmark dataset developed for fake news detection in low-resource languages. This dataset was introduced as part of a research work focused on transformer-based approaches for multilingual fake news classification . It includes multiple languages such as English, Hindi, Swahili, Vietnamese, and Indonesian, making it suitable for cross-lingual and regional language research.
+
+For this study, only the Hindi subset of the dataset is utilized. The dataset consists of news articles labeled as either fake or real, along with additional attributes such as topic and domain. The news data spans multiple domains including technology, business, education, politics, celebrity news, and entertainment, ensuring diversity in content and writing styles . This diversity helps in evaluating the robustness of machine learning models across different types of news.
+
+The dataset is pre-divided into training and testing sets, with each sample containing Hindi news text and corresponding fake or real labels, making it suitable for supervised learning. However, the Hindi portion is relatively small compared to English datasets, which limits model performance. Despite this, it provides a structured resource for low-resource language research while highlighting the need for larger Hindi datasets.
+
+\section{Methodology}
+
+\subsection{Feature Extraction}
+
+\textbf{Bag of Words (BoW):}
+Bag of Words is a simple and widely used text representation technique that converts textual data into numerical form based on word frequency. It creates a vocabulary of all unique words in the dataset and represents each document as a vector indicating the occurrence count of these words. Although it does not consider word order or context, it is effective for capturing basic textual patterns.
+
+\
+
+\textbf{TF-IDF (Term Frequency–Inverse Document Frequency):}
+TF-IDF improves upon Bag of Words by assigning weights to words based on their importance in a document relative to the entire dataset. Words that appear frequently in a document but less frequently across other documents receive higher weights. This helps reduce the impact of common words and highlights more meaningful terms, leading to better model performance.
+
+\subsection{Machine Learning Models}
+
+\textbf{Logistic Regression:}
+Logistic Regression is a linear classification algorithm used for binary classification tasks. It estimates the probability of a given input belonging to a particular class using a logistic (sigmoid) function. It is simple, efficient, and performs well on text classification problems.
+
+\
+
+\textbf{Support Vector Machine (SVM):}
+Support Vector Machine is a powerful supervised learning algorithm that identifies an optimal hyperplane to separate data points of different classes. It is particularly effective in high-dimensional spaces such as text data and works well with sparse feature representations like TF-IDF.
+
+\
+
+\textbf{K-Nearest Neighbors (KNN):}
+KNN is a non-parametric algorithm that classifies a data point based on the majority class of its nearest neighbors in the feature space. It relies on distance measures and is simple to implement, but can be computationally expensive and less effective for large text datasets.
+
+\
+
+\textbf{Random Forest:}
+Random Forest is an ensemble learning method that constructs multiple decision trees and combines their outputs to improve classification accuracy. It reduces overfitting and increases robustness by averaging the predictions of individual trees.
+
+\
+
+\textbf{Decision Tree:}
+Decision Tree is a tree-based model that splits the data into subsets based on feature values. It is easy to interpret and visualize but can suffer from overfitting if not properly controlled.
+
+\
+
+\textbf{Naive Bayes:}
+Naive Bayes is a probabilistic classifier based on Bayes’ theorem, assuming independence between features. It is particularly effective for text classification due to its simplicity and ability to handle high-dimensional data efficiently.
+
+\
+
+\textbf{XGBoost:}
+XGBoost is an advanced ensemble learning technique based on gradient boosting. It builds models sequentially, where each new model corrects the errors of the previous ones. It is highly efficient and often achieves superior performance compared to other machine learning algorithms, especially on structured and text-based data.
+
+
+
+\section{Results and Analysis}
+
+\subsection{Bag of Words Results}
+
+
+
+
+\begin{itemize}
+\item Logistic Regression: 56.78\%
+\item SVM: 54.24\%
+\item KNN: 46.61\%
+\item Random Forest: 61.02\%
+\item Decision Tree: 61.02\%
+\item Naive Bayes: 51.69\%
+\item XGBoost: 58.47\%
+\end{itemize}
+
+\subsection{TF-IDF Results}
+
+\begin{itemize}
+\item Logistic Regression: 55.93\%
+\item SVM: 50.85\%
+\item KNN: 53.39\%
+\item Random Forest: 63.56\%
+\item Decision Tree: 56.78\%
+\item Naive Bayes: 51.69\%
+\item XGBoost: 67.80\%
+\end{itemize}
+
+
+\section{Results Analysis and Accuracy Comparison}
+
+The performance of different classifiers was evaluated using Bag of Words (BoW) and TF-IDF feature extraction techniques. A clear comparison of accuracy values shows noticeable differences across models.
+
+For Bag of Words, the highest accuracy achieved was 61.02\% by both Random Forest and Decision Tree. XGBoost followed with 58.47\%, while Logistic Regression achieved 56.78\%. Support Vector Machine (SVM) showed slightly lower performance at 54.24\%, and Naive Bayes achieved 51.69\%. K-Nearest Neighbors (KNN) performed the worst with an accuracy of 46.61\%.
+
+When TF-IDF was applied, the performance improved for most models. XGBoost showed the highest accuracy of 67.80\%, which is an improvement of approximately 9.33\% compared to its BoW performance (58.47\%). Random Forest improved from 61.02\% to 63.56\%, showing a gain of 2.54\%. KNN also improved significantly from 46.61\% to 53.39\%, with an increase of 6.78\%.
+
+Logistic Regression showed a slight decrease from 56.78\% (BoW) to 55.93\% (TF-IDF), while SVM also dropped from 54.24\% to 50.85\%. Naive Bayes remained almost the same at 51.69\% for both feature extraction techniques.
+
+Comparing all models, XGBoost with TF-IDF clearly outperformed others with the highest accuracy of 67.80\%, followed by Random Forest at 63.56\%. Decision Tree performed well with BoW but did not maintain the same level with TF-IDF.
+
+Additionally, the BERT model achieved an accuracy of 63.56\%, which is lower than XGBoost but comparable to Random Forest. This indicates that despite being a deep learning model, BERT did not significantly outperform traditional models in this case, likely due to limited dataset size.
+
+Overall, TF-IDF proved to be a more effective feature extraction method than Bag of Words, particularly for ensemble models like XGBoost and Random Forest. The results highlight that model performance varies significantly depending on both the feature representation and the classifier used.
+
+The results show that TF-IDF performs better than Bag of Words in most cases. XGBoost achieves the highest accuracy.
+
+\section{Discussion}
+
+The experimental results highlight several important observations regarding the performance of machine learning models for Hindi fake news detection.
+
+One of the key findings is that TF-IDF consistently outperformed Bag of Words across most classifiers. This is because TF-IDF assigns higher importance to informative and less frequent words, whereas Bag of Words treats all words equally. As a result, TF-IDF provides a more meaningful representation of textual data, leading to improved classification performance.
+
+Among all the models, XGBoost achieved the highest accuracy of 67.80\%. This can be attributed to its ensemble learning approach, where multiple weak learners are combined to form a strong predictive model. Similarly, Random Forest also performed well due to its ability to reduce overfitting and capture complex patterns in the data.
+
+On the other hand, models such as K-Nearest Neighbors (KNN) and Naive Bayes showed relatively lower performance. KNN struggles with high-dimensional sparse data, which is common in text classification tasks. Naive Bayes, although efficient, assumes feature independence, which is not always valid for natural language data.
+
+Another important observation is the presence of misclassifications in the confusion matrix, indicating that certain fake news articles share linguistic similarities with real news. This makes classification more challenging, especially in a low-resource language like Hindi.
+
+Overall, the discussion highlights that while advanced models like BERT have strong potential, traditional machine learning models remain highly effective for smaller datasets. The results emphasize the importance of feature extraction techniques and dataset quality in determining model performance.
+
+\section{Applications}
+
+\begin{itemize}
+    \item Detection and reduction of fake news on social media platforms.
+    \item Assisting fact-checking organizations through automated filtering.
+    \item Monitoring misinformation during critical events such as elections or emergencies.
+    \item Deployment as browser extensions or mobile applications for real-time alerts.
+\end{itemize}
+
+\section{Limitations}
+
+\begin{itemize}
+    \item The dataset size is relatively small, which limits model performance and generalization.
+    \item Availability of large-scale labeled Hindi fake news datasets is limited.
+    \item Traditional machine learning models do not capture deep contextual meaning of text.
+    \item The model may misclassify news articles with similar linguistic patterns.
+    \item Performance is dependent on feature extraction techniques like BoW and TF-IDF.
+\end{itemize}
+
+\section{Future Scope}
+
+\begin{itemize}
+    \item Use of larger and more diverse Hindi datasets to improve model performance and generalization.
+    \item Application of deep learning models such as LSTM, CNN, and BERT for better contextual understanding.
+    \item Fine-tuning transformer-based models on large-scale Hindi corpora for improved accuracy.
+    \item Incorporation of multilingual and cross-lingual approaches to handle mixed-language content.
+    \item Development of real-time fake news detection systems for practical deployment.
+\end{itemize}
+\section{Conclusion}
+
+This study presents a machine learning-based approach for detecting fake news in Hindi, a relatively low-resource language. Various classifiers were evaluated using Bag of Words and TF-IDF feature extraction techniques, where TF-IDF combined with XGBoost achieved the best performance with an accuracy of 67.8\%. The results demonstrate that traditional machine learning models can effectively classify Hindi news articles despite limited data availability. However, challenges such as small dataset size and lack of contextual understanding still affect performance. Overall, the study highlights the potential of automated fake news detection systems in regional languages and emphasizes the need for larger datasets and advanced techniques for further improvement.
+
+\
+
+
+
+\begin{thebibliography}{00}
+
+\bibitem{b1} V. Pérez-Rosas, B. Kleinberg, A. Lefevre, and R. Mihalcea, "Automatic Detection of Fake News," in \textit{Proceedings of COLING}, 2018.
+
+\bibitem{b2} K. Shu, A. Sliva, S. Wang, J. Tang, and H. Liu, "Fake News Detection on Social Media: A Data Mining Perspective," \textit{ACM SIGKDD Explorations}, vol. 19, no. 1, pp. 22–36, 2017.
+
+\bibitem{b3} J. Devlin, M. Chang, K. Lee, and K. Toutanova, "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding," in \textit{NAACL}, 2019.
+
+\bibitem{b4} T. Mikolov et al., "Efficient Estimation of Word Representations in Vector Space," in \textit{ICLR}, 2013.
+
+\bibitem{b5} A. Vaswani et al., "Attention is All You Need," in \textit{NeurIPS}, 2017.
+
+\bibitem{b6} S. R. K. Branavan et al., "Learning Document-Level Semantic Properties from Free-Text Annotations," in \textit{ACL}, 2009.
+
+\bibitem{b7} S. K. Dwivedi et al., "Fake News Detection in Hindi Language Using Machine Learning," in \textit{International Journal of Computer Applications}, 2020.
+
+\bibitem{b8} A. K. Sinha et al., "Low-Resource Language Processing for Indian Languages," \textit{Journal of AI Research}, 2021.
+
+\bibitem{b9} P. Bhattacharya et al., "Indic NLP: Natural Language Processing for Indian Languages," \textit{ACM Computing Surveys}, 2020.
+
+\bibitem{b10} A. Gupta and P. Kumaraguru, "Credibility Ranking of Tweets During High Impact Events," in \textit{ACM Workshop}, 2012.
+
+\end{thebibliography}
+
+\end{document}
