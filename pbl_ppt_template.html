@@ -51,31 +51,23 @@
             <div class="inline-block px-4 py-1 border border-slate-800 rounded-full text-slate-500 text-[10px] font-mono mb-6 uppercase tracking-widest">ID: 2427030139</div>
             <h1 class="text-6xl md:text-7xl font-extrabold mb-8 uppercase leading-tight"><span class="gradient-text uppercase">Hindi Fake News Detection</span></h1>
             <p class="text-slate-400 max-w-2xl mx-auto italic text-lg leading-relaxed border-l-2 border-blue-500/30 pl-6 text-left">
-                "A Comparative Study of Text Representation Techniques and Machine Learning Models for Detecting Fake News in Hindi."
+                “A Comparative Analysis of Text Representation Techniques and Machine Learning Models for Hindi Fake News Detection”
             </p>
         </section>
 
         <section id="problem" class="grid md:grid-cols-2 gap-12 items-stretch">
             <div class="glass p-10 rounded-[2.5rem] flex flex-col justify-center border-l-4 border-blue-600">
                 <h2 class="text-3xl font-extrabold mb-6">Problem Statement</h2>
-                <p class="text-slate-400 leading-relaxed text-justify">The rapid spread of fake news on digital platforms has become a serious social challenge. While significant research has been conducted on fake news detection in English, limited work exists for Hindi, which is a low-resource language in Natural Language Processing.
-
-Manual verification of news is time-consuming and impractical due to the massive volume of information generated daily. This creates the need for an automated system capable of identifying fake news accurately.</p>
+                <p class="text-slate-400 leading-relaxed text-justify">The spread of fake news has increased rapidly with the growth of social media and digital platforms. While most fake news detection systems are developed for English, Hindi still remains a low-resource language with limited datasets and research. This project focuses on building a Hindi fake news detection system using machine learning models and feature extraction techniques.</p>
             </div>
             <div class="space-y-6">
                 <div class="glass p-7 rounded-3xl border-r-4 border-blue-500/50">
                     <h3 class="text-blue-400 font-bold text-xs uppercase tracking-widest mb-2">Literature Review / Market Research</h3>
-                    <p class="text-sm text-slate-500 italic">Early studies focused on linguistic features such as writing style, sentiment, and grammatical patterns to distinguish fake news from real news. Later, advanced models like Support Vector Machines (SVM), Naïve Bayes, and Logistic Regression were applied for text classification with improved accuracy. Recent research emphasizes Deep Learning techniques, including Recurrent Neural Networks (RNN), Long Short-Term Memory (LSTM), and Transformer-based models, which capture contextual and semantic relationships more effectively.
-
-Several works also incorporate metadata features such as source credibility, user engagement, and propagation patterns on social media. Multilingual fake news detection, especially for regional languages, remains a growing challenge due to limited datasets.
-
-Based on the reviewed literature, it is evident that com</p>
+                    <p class="text-sm text-slate-500 italic">Most of the earlier research focused mainly on English, while very limited work has been carried out for regional languages such as Hindi. The introduction of multilingual datasets like the TALLIP Hindi Fake News Dataset has made research in low-resource languages possible. Previous studies by De et al., Mohawesh et al., and Sutradhar et al. mainly used traditional machine learning models such as Logistic Regression, SVM, and Naive Bayes as baseline approaches, while giving greater importance to deep learning and transformer-based models. These studies generally achieved an accuracy of around 60–65% for machine learning methods. However, most of the research treated Hindi as part of a multilingual setting and did not provide separate evaluation specifically for Hindi. Therefore, there is a clear research gap in studying standalone machine learning approaches for Hindi fake news detection, which this research attempts to address.</p>
                 </div>
                 <div class="glass p-7 rounded-3xl border-r-4 border-purple-500/50">
                     <h3 class="text-purple-400 font-bold text-xs uppercase tracking-widest mb-2">Research Gap / Innovation</h3>
-                    <p class="text-sm text-slate-500 italic">Existing fake news detection research is mostly focused on English language datasets. For Hindi, the available datasets are limited in size and quality. Many State-of-the-Art approaches use deep learning models that require large datasets and high computational resources, which are not feasible for low-resource languages like Hindi.
-
-Additionally, most studies focus only on improving accuracy, while linguistic analysis and error analysis of Hindi fake news remain underexplored. There is limited understanding of how language structure, vocabulary, and writing style affect model performance.</p>
+                    <p class="text-sm text-slate-500 italic">The major research gap in Hindi fake news detection is that most existing studies focus mainly on English or treat Hindi as only one part of a multilingual dataset. Although previous research has used the TALLIP dataset, it generally emphasizes deep learning and transformer-based models, while traditional machine learning approaches are used only as baseline methods. In addition, these studies rarely provide separate performance analysis specifically for Hindi. Because Hindi has complex morphology, diverse vocabulary, and limited labeled datasets, models developed for English do not perform effectively. Therefore, there is a lack of standalone research comparing machine learning models and text representation techniques exclusively for Hindi fake news detection, which this study aims to address.</p>
                 </div>
             </div>
         </section>
@@ -113,11 +105,7 @@ Feature extraction (BoW, TF-IDF)</p>
                 <div class="glass p-8 rounded-3xl text-center">
                     <i class="fas fa-microchip text-purple-500 text-3xl mb-4"></i>
                     <h3 class="font-bold mb-2 uppercase text-xs tracking-widest">Model / Architecture</h3>
-                    <p class="text-sm text-slate-500">The proposed system uses machine learning technique for Hindi fake news detection. The dataset is first preprocessed to remove noise and special characters. Cleaned text is converted into numerical form using Bag-of-Words (BoW) and TF-IDF.
-
-These features are applied to multiple classifiers, including Logistic Regression, SVM, Naïve Bayes, KNN, Decision Tree, Random Forest, and XGBoost. Models are trained on training data and tested on unseen data.
-
-Performance is evaluated using Accuracy, Precision, Recall, F1-Score, and Confusion Matrix to compare classifiers and identify the best model.</p>
+                    <p class="text-sm text-slate-500">The model architecture starts with the TALLIP Hindi Fake News Dataset. After preprocessing the Hindi news text, two feature extraction techniques, Bag of Words and TF-IDF, are applied. The extracted features are then passed to machine learning models such as Logistic Regression, SVM, KNN, Decision Tree, Random Forest, Naive Bayes, and XGBoost to classify the news as fake or real. The models are evaluated using accuracy, precision, recall, and F1-score.</p>
                 </div>
                 <div class="glass p-8 rounded-3xl text-center border-2 border-green-500/20 bg-green-500/5">
                     <i class="fab fa-python text-green-500 text-3xl mb-4"></i>
